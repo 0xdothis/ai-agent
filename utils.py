@@ -18,6 +18,7 @@ def check_directory(working_directory: str, file_path: str) -> str:
     parent_dir = os.path.dirname(target_dir)
 
     if not valid_target_dir:
+        print(f"FILE_PATH {file_path}")
         return f'Error: Cannot read file "{file_path}" as it is outside the permitted working directory'
 
     if parent_dir:
