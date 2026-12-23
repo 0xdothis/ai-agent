@@ -1,6 +1,34 @@
 import os
 import subprocess
 
+schema_run_python_file = {
+            "type": "function",
+            "function": {
+                "name": "run_python_file",
+                "description": "Allows the caller to be able to run python files and scripts",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "directory": {
+                            "type": "string",
+                            "description": "Directory path to list files from, relative to the working directory (default is the working directory itself)",
+                        },
+                        "file_path": {
+                            "type": "string",
+                            "description": "File path to the directory containing the python file to run",
+                        },
+                        "args": {
+                            "type": "array",
+                            "items": "strings",
+                            "description": "Arrays of optional arguments that can be used to work on the LLM commands"
+                        },
+                    },
+                    "required": ["file_path"]
+                },
+            },
+        }
+
+
 
 def run_python_file(working_directory: str, file_path: str, args: list[str] | None = None) -> str:
 

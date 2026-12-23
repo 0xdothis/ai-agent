@@ -1,12 +1,15 @@
 import os
 import argparse
+import json
+import sys
 
 
 from dotenv import load_dotenv
 from openai import OpenAI
 
-from utils import generate_content
+from generate_content import generate_content
 from prompts import system_prompt
+from call_function import call_function, available_functions
 
 
 def main():
@@ -31,17 +34,33 @@ def main():
         {"role": "user", "content": args.user_prompt}
     ]
 
-    response = generate_content(client, messages)
+    for _ in range(20):
+        response = generate_content(client, messages)
 
-    if response.usage is None:
-        raise RuntimeError("Request to the model failed!")
+        if response.usage is None:
+            raise RuntimeError("Request to the model failed!")
 
-    if args.verbose:
-        print(f"User prompt: {args.user_prompt}")
-        print(f"Prompt tokens: {response.usage.prompt_tokens}")
-        print(f"Response tokens: {response.usage.completion_tokens}")
+        message = response.choices[0].message
+        messages.append(message)
 
-    print(f"Response: {response.choices[0].message.content}")
+        if message.tool_calls:
+            for tool_call in message.tool_calls:
+                result_message = call_function(tool_call, args.verbose)
+                messages.append(result_message)
+
+                if 'content' not in result_message:
+                    raise Exception("Error 'content' not in tool")
+
+                if args.verbose:
+                    print(f"-> {result_message['content']}")
+        else:
+            print(f"Final response:\n {message.content}")
+            return
+
+    print("Error: Something went wrong")
+    sys.exit(1)
+
+
 
 if __name__ == "__main__":
     main()

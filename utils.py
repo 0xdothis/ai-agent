@@ -1,13 +1,5 @@
 import os
 
-def generate_content(client, messages):
-
-    response = client.chat.completions.create(
-        model="openrouter/free",
-        messages=messages
-    )
-
-    return response
 
 
 def check_directory(working_directory: str, file_path: str) -> str:
@@ -22,8 +14,5 @@ def check_directory(working_directory: str, file_path: str) -> str:
 
     if parent_dir:
         os.makedirs(parent_dir, exist_ok=True)
-
-    if os.path.isdir(target_dir):
-        return f'Error: Cannot write to "{file_path}" as it is a directory'
 
     return target_dir
