@@ -40,7 +40,7 @@ The project requires Python 3.6+ and uv project and package manager. To use:
 
 1. Clone the repository
 2. Ensure you have Python installed (recommended: latest version)
-3. Install uv package manage ![uv](https://docs.astral.sh/uv/getting-started/installation/, "uv project manager installation guide")
+3. Install uv package manage [uv](https://docs.astral.sh/uv/getting-started/installation/, "uv project manager installation guide")
 4. cd into the folder and run `uv sync`
 ## Usage
 Run the calculator using the main script:
