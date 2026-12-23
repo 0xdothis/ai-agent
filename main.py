@@ -1,8 +1,12 @@
 import os
 import argparse
+
+
 from dotenv import load_dotenv
 from openai import OpenAI
+
 from utils import generate_content
+from prompts import system_prompt
 
 
 def main():
@@ -23,7 +27,8 @@ def main():
     args = parser.parse_args()
 
     messages = [
-        {"role": "user", "content": args.user_prompt,}
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": args.user_prompt}
     ]
 
     response = generate_content(client, messages)
